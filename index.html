@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventaris Percetakan — PrintTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       SIDEBAR NAVIGASI
+       Menu di sisi kiri halaman
+  ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo dan nama aplikasi -->
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="6" fill="#2563EB"/>
+          <rect x="6" y="8" width="16" height="3" rx="1.5" fill="white"/>
+          <rect x="6" y="13" width="10" height="3" rx="1.5" fill="white" opacity="0.7"/>
+          <rect x="6" y="18" width="13" height="2" rx="1" fill="white" opacity="0.5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="nama-aplikasi">PrintTrack</div>
+        <div class="sub-aplikasi">Inventaris Percetakan</div>
+      </div>
+    </div>
+
+    <!-- Menu navigasi -->
+    <nav class="menu-nav">
+      <span class="label-menu">MENU UTAMA</span>
+      <a href="#" class="item-menu aktif" data-halaman="dashboard" onclick="tampilHalaman('dashboard', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="item-menu" data-halaman="barang" onclick="tampilHalaman('barang', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Data Barang
+      </a>
+      <a href="#" class="item-menu" data-halaman="masuk" onclick="tampilHalaman('masuk', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+        Barang Masuk
+      </a>
+      <a href="#" class="item-menu" data-halaman="keluar" onclick="tampilHalaman('keluar', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Barang Keluar
+      </a>
+    </nav>
+
+    <!-- Tombol dark mode di bawah sidebar -->
+    <div class="bawah-sidebar">
+      <button class="tombol-darkmode" id="tombolDarkMode" onclick="gantiMode()">
+        <svg id="ikonBulan" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="ikonMatahari" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="teksMode">Dark Mode</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ============================================================
+       KONTEN UTAMA
+  ============================================================ -->
+  <main class="konten-utama" id="kontenUtama">
+
+    <!-- Header atas -->
+    <header class="header-atas">
+      <!-- Tombol buka/tutup sidebar di HP -->
+      <button class="tombol-menu" id="tombolMenu" onclick="bukaMenu()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="judul-header" id="judulHeader">Dashboard</div>
+      <div class="kanan-header">
+        <span class="waktu-update" id="waktuUpdate">–</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         HALAMAN 1: DASHBOARD
+    ============================================================ -->
+    <section class="halaman" id="halaman-dashboard">
+
+      <!-- Peringatan stok menipis -->
+      <div class="peringatan-stok" id="peringatanStok" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="teksPeringatan">Ada barang dengan stok menipis!</span>
+      </div>
+
+      <!-- Kartu statistik ringkasan -->
+      <div class="grid-statistik">
+        <div class="kartu-statistik">
+          <div class="ikon-statistik ikon-biru">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div>
+            <div class="label-statistik">Total Jenis Barang</div>
+            <div class="nilai-statistik" id="nilaiTotalBarang">0</div>
+          </div>
+        </div>
+        <div class="kartu-statistik">
+          <div class="ikon-statistik ikon-hijau">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div>
+            <div class="label-statistik">Total Stok Keseluruhan</div>
+            <div class="nilai-statistik" id="nilaiTotalStok">0</div>
+          </div>
+        </div>
+        <div class="kartu-statistik">
+          <div class="ikon-statistik ikon-ungu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <div>
+            <div class="label-statistik">Stok Terbanyak</div>
+            <div class="nilai-statistik nilai-kecil" id="nilaiTerbanyak">–</div>
+          </div>
+        </div>
+        <div class="kartu-statistik">
+          <div class="ikon-statistik ikon-merah">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div>
+            <div class="label-statistik">Stok Tersedikit</div>
+            <div class="nilai-statistik nilai-kecil" id="nilaiTersedikit">–</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel ringkasan di dashboard -->
+      <div class="kartu">
+        <div class="kepala-kartu">
+          <div class="judul-kartu">Ringkasan Inventaris</div>
+          <a href="#" class="link-teks" onclick="tampilHalaman('barang', document.querySelector('[data-halaman=barang]'))">Lihat Semua →</a>
+        </div>
+        <div class="wrap-tabel">
+          <table class="tabel" id="tabelDashboard">
+            <thead>
+              <tr>
+                <th>Nama Barang</th>
+                <th>Kategori</th>
+                <th>Stok Akhir</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="isiTabelDashboard"></tbody>
+          </table>
+        </div>
+        <div class="tampilan-kosong" id="kosongDashboard" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <p>Belum ada data. Tambahkan barang terlebih dahulu.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 2: DATA BARANG
+    ============================================================ -->
+    <section class="halaman" id="halaman-barang" style="display:none;">
+
+      <!-- Baris tombol aksi -->
+      <div class="baris-aksi">
+        <button class="tombol tombol-utama" onclick="bukaModal('tambah')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah Barang
+        </button>
+        <div class="grup-tombol-kanan">
+          <button class="tombol tombol-border" onclick="eksporCSV()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="tombol tombol-merah-border" onclick="konfirmasiReset()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.22"/></svg>
+            Reset Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Kotak pencarian dan filter -->
+      <div class="kartu kartu-cari">
+        <div class="baris-cari">
+          <div class="wrap-cari">
+            <svg class="ikon-cari" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="kotakCari" class="input-cari" placeholder="Cari nama barang atau kategori..."
+              oninput="filterTabel()" onkeyup="filterTabel()" />
+          </div>
+          <select class="pilihan-filter" id="pilihanFilter" onchange="filterTabel()">
+            <option value="semua">Semua Barang</option>
+            <option value="normal">Stok Normal</option>
+            <option value="menipis">Stok Menipis</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabel inventaris lengkap -->
+      <div class="kartu">
+        <div class="kepala-kartu">
+          <div class="judul-kartu">Tabel Inventaris</div>
+          <span class="jumlah-data" id="jumlahData">0 barang</span>
+        </div>
+        <div class="wrap-tabel">
+          <table class="tabel" id="tabelInventaris">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama Barang</th>
+                <th>Kategori</th>
+                <th>Satuan</th>
+                <th>Stok Awal</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Stok Akhir</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="isiTabelInventaris"></tbody>
+          </table>
+        </div>
+        <div class="tampilan-kosong" id="kosongTabel" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <p>Belum ada data. Klik <strong>Tambah Barang</strong> untuk memulai.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 3: BARANG MASUK
+    ============================================================ -->
+    <section class="halaman" id="halaman-masuk" style="display:none;">
+      <div class="kartu kartu-form">
+        <div class="kepala-kartu">
+          <div>
+            <div class="judul-kartu">Form Barang Masuk</div>
+            <span class="sub-kartu">Tambah stok barang yang diterima</span>
+          </div>
+        </div>
+        <form id="formMasuk" onsubmit="simpanMasuk(event)" novalidate>
+          <div class="grup-input">
+            <label class="label-input" for="pilihanBarangMasuk">Pilih Barang</label>
+            <select class="input" id="pilihanBarangMasuk" required>
+              <option value="">— Pilih Barang —</option>
+            </select>
+            <span class="pesan-error" id="errorPilihanMasuk"></span>
+          </div>
+          <div class="grup-input">
+            <label class="label-input" for="jumlahMasuk">Jumlah Masuk</label>
+            <input type="number" class="input" id="jumlahMasuk" min="1" placeholder="Contoh: 50" required />
+            <span class="pesan-error" id="errorJumlahMasuk"></span>
+          </div>
+          <button type="submit" class="tombol tombol-utama tombol-lebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Simpan Barang Masuk
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HALAMAN 4: BARANG KELUAR
+    ============================================================ -->
+    <section class="halaman" id="halaman-keluar" style="display:none;">
+      <div class="kartu kartu-form">
+        <div class="kepala-kartu">
+          <div>
+            <div class="judul-kartu">Form Barang Keluar</div>
+            <span class="sub-kartu">Catat pemakaian atau pengiriman stok</span>
+          </div>
+        </div>
+        <form id="formKeluar" onsubmit="simpanKeluar(event)" novalidate>
+          <div class="grup-input">
+            <label class="label-input" for="pilihanBarangKeluar">Pilih Barang</label>
+            <select class="input" id="pilihanBarangKeluar" required>
+              <option value="">— Pilih Barang —</option>
+            </select>
+            <span class="pesan-error" id="errorPilihanKeluar"></span>
+          </div>
+          <div class="grup-input">
+            <label class="label-input" for="jumlahKeluar">Jumlah Keluar</label>
+            <input type="number" class="input" id="jumlahKeluar" min="1" placeholder="Contoh: 20" required />
+            <span class="pesan-error" id="errorJumlahKeluar"></span>
+          </div>
+          <button type="submit" class="tombol tombol-utama tombol-lebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Simpan Barang Keluar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Dibuat oleh <strong>Djati</strong> &mdash; Teknik Informatika &copy; 2025
+    </footer>
+
+  </main>
+
+  <!-- ============================================================
+       MODAL TAMBAH / EDIT BARANG
+  ============================================================ -->
+  <div class="latar-modal" id="latarModal" onclick="tutupModal()">
+    <div class="modal" id="kotakModal" onclick="event.stopPropagation()">
+      <div class="kepala-modal">
+        <div class="judul-modal" id="judulModal">Tambah Barang</div>
+        <button class="tombol-tutup" onclick="tutupModal()">&times;</button>
+      </div>
+      <div class="isi-modal">
+        <form id="formBarang" onsubmit="simpanBarang(event)" novalidate>
+          <!-- ID tersembunyi untuk mode edit -->
+          <input type="hidden" id="idEdit" value="" />
+
+          <div class="baris-form">
+            <div class="grup-input">
+              <label class="label-input" for="inputNama">Nama Barang <span class="wajib">*</span></label>
+              <input type="text" class="input" id="inputNama" placeholder="Contoh: Kertas A4" required />
+              <span class="pesan-error" id="errorNama"></span>
+            </div>
+            <div class="grup-input">
+              <label class="label-input" for="inputKategori">Kategori <span class="wajib">*</span></label>
+              <input type="text" class="input" id="inputKategori" placeholder="Contoh: Kertas" required />
+              <span class="pesan-error" id="errorKategori"></span>
+            </div>
+          </div>
+          <div class="baris-form">
+            <div class="grup-input">
+              <label class="label-input" for="inputSatuan">Satuan <span class="wajib">*</span></label>
+              <input type="text" class="input" id="inputSatuan" placeholder="Contoh: Rim, Botol, Lembar" required />
+              <span class="pesan-error" id="errorSatuan"></span>
+            </div>
+            <div class="grup-input">
+              <label class="label-input" for="inputStokAwal">Stok Awal <span class="wajib">*</span></label>
+              <input type="number" class="input" id="inputStokAwal" min="0" placeholder="Contoh: 100" required />
+              <span class="pesan-error" id="errorStokAwal"></span>
+            </div>
+          </div>
+          <div class="kaki-modal">
+            <button type="button" class="tombol tombol-border" onclick="tutupModal()">Batal</button>
+            <button type="submit" class="tombol tombol-utama" id="tombolSimpan">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NOTIFIKASI TOAST
+  ============================================================ -->
+  <div class="toast" id="toast">
+    <svg class="ikon-toast" id="ikonToast" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="pesanToast">Berhasil!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
